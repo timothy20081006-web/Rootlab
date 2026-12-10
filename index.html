@@ -1,0 +1,1276 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RootLab | 英文字根</title><style>
+*{box-sizing:border-box}body{margin:0;background:#10151e;color:#e8edf5;font:16px system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:24px}h1{font-size:32px;margin:0;color:#a7e4d2}p,small{color:#a8b5c8}nav,.filters,.actions{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}button,input,select{font:inherit;border:1px solid #3b4a60;background:#1d2939;color:#e8edf5;border-radius:9px;padding:10px 14px}button{cursor:pointer}button:hover,button.active{background:#246d65}input{flex:1;min-width:160px}.panel{background:#182230;border:1px solid #344154;border-radius:16px;padding:20px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.word{font-size:22px;font-weight:700}.tag{color:#a7e4d2;font-size:13px}.flash{text-align:center;min-height:220px;display:grid;place-content:center;cursor:pointer}.flash .word{font-size:36px}.option{display:block;width:100%;text-align:left;margin:8px 0}.good{color:#8ee3b2}.bad{color:#ffacac}footer{font-size:13px;color:#a8b5c8;margin-top:30px}h2{font-size:21px}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px;border-bottom:1px solid #344154} </style><main><h1>RootLab</h1><p>學測英文字根・理解比死背更有效</p><div id="stats"></div><nav id="nav"></nav><div class="filters"><input id="search" placeholder="搜尋英文、中文、字根"><select id="root"></select><select id="level"><option value="">全部級數</option><option value="1">1 級</option><option value="2">2 級</option><option value="3">3 級</option><option value="4">4 級</option><option value="5">5 級</option><option value="6">6 級</option><option value="?">未核實／延伸</option></select></div><section id="view"></section><footer>級數與詞性由大考中心 111 學年度起適用詞彙表文字比對；未匹配者不宣稱收錄。中文及字根分類為教學補充。</footer></main><script>
+const seed=[
+  {
+    "word": "inspect",
+    "meaning": "檢查",
+    "root": "spec / spect / spic",
+    "core": "看、觀察",
+    "level": "3",
+    "pos": "v."
+  },
+  {
+    "word": "inspector",
+    "meaning": "檢查員",
+    "root": "spec / spect / spic",
+    "core": "看、觀察",
+    "level": "3",
+    "pos": "n."
+  },
+  {
+    "word": "inspection",
+    "meaning": "檢查",
+    "root": "spec / spect / spic",
+    "core": "看、觀察",
+    "level": "4",
+    "pos": "n."
+  },
+  {
+    "word": "respect",
+    "meaning": "尊重",
+    "root": "spec / spect / spic",
+    "core": "看、觀察",
+    "level": "2",
+    "pos": "n./v."
+  },
+  {
+    "word": "respectable",
+    "meaning": "值得尊敬的",
+    "root": "spec / spect / spic",
+    "core": "看、觀察",
+    "level": "4",
+    "pos": "adj."
+  },
+  {
+    "word": "respectful",
+    "meaning": "恭敬的",
+    "root": "spec / spect / spic",
+    "core": "看、觀察",
+    "level": "4",
+    "pos": "adj."
+  },
+  {
+    "word": "respective",
+    "meaning": "各自的",
+    "root": "spec / spect / spic",
+    "core": "看、觀察",
+    "level": "6",
+    "pos": "adj."
+  },
+  {
+    "word": "suspect",
+    "meaning": "懷疑；嫌疑犯",
+    "root": "spec / spect / spic",
+    "core": "看、觀察",
+    "level": "3",
+    "pos": "v./n./adj."
+  },
+  {
+    "word": "suspicion",
+    "meaning": "懷疑",
+    "root": "spec / spect / spic",
+    "core": "看、觀察",
+    "level": "3",
+    "pos": "n."
+  },
+  {
+    "word": "suspicious",
+    "meaning": "可疑的",
+    "root": "spec / spect / spic",
+    "core": "看、觀察",
+    "level": "4",
+    "pos": "adj."
+  },
+  {
+    "word": "aspect",
+    "meaning": "面向",
+    "root": "spec / spect / spic",
+    "core": "看、觀察",
+    "level": "4",
+    "pos": "n."
+  },
+  {
+    "word": "perspective",
+    "meaning": "觀點",
+    "root": "spec / spect / spic",
+    "core": "看、觀察",
+    "level": "5",
+    "pos": "n./adj."
+  },
+  {
+    "word": "prospect",
+    "meaning": "前景",
+    "root": "spec / spect / spic",
+    "core": "看、觀察",
+    "level": "5",
+    "pos": "n./v."
+  },
+  {
+    "word": "prospective",
+    "meaning": "預期的",
+    "root": "spec / spect / spic",
+    "core": "看、觀察",
+    "level": "6",
+    "pos": "adj."
+  },
+  {
+    "word": "spectator",
+    "meaning": "觀眾",
+    "root": "spec / spect / spic",
+    "core": "看、觀察",
+    "level": "5",
+    "pos": "n."
+  },
+  {
+    "word": "spectacle",
+    "meaning": "奇觀",
+    "root": "spec / spect / spic",
+    "core": "看、觀察",
+    "level": "6",
+    "pos": "n."
+  },
+  {
+    "word": "spectacular",
+    "meaning": "壯觀的",
+    "root": "spec / spect / spic",
+    "core": "看、觀察",
+    "level": "5",
+    "pos": "adj./n."
+  },
+  {
+    "word": "spectrum",
+    "meaning": "光譜",
+    "root": "spec / spect / spic",
+    "core": "看、觀察",
+    "level": "5",
+    "pos": "n."
+  },
+  {
+    "word": "speculate",
+    "meaning": "推測",
+    "root": "spec / spect / spic",
+    "core": "看、觀察",
+    "level": "5",
+    "pos": "v."
+  },
+  {
+    "word": "conspicuous",
+    "meaning": "顯眼的",
+    "root": "spec / spect / spic",
+    "core": "看、觀察",
+    "level": "",
+    "pos": ""
+  },
+  {
+    "word": "special",
+    "meaning": "特別的",
+    "root": "speci",
+    "core": "種類、特定",
+    "level": "1",
+    "pos": "adj."
+  },
+  {
+    "word": "especially",
+    "meaning": "尤其",
+    "root": "speci",
+    "core": "種類、特定",
+    "level": "2",
+    "pos": "adv."
+  },
+  {
+    "word": "specific",
+    "meaning": "具體的",
+    "root": "speci",
+    "core": "種類、特定",
+    "level": "3",
+    "pos": "adj."
+  },
+  {
+    "word": "specify",
+    "meaning": "明確指出",
+    "root": "speci",
+    "core": "種類、特定",
+    "level": "5",
+    "pos": "v."
+  },
+  {
+    "word": "specialist",
+    "meaning": "專家",
+    "root": "speci",
+    "core": "種類、特定",
+    "level": "5",
+    "pos": "n."
+  },
+  {
+    "word": "specialize",
+    "meaning": "專攻",
+    "root": "speci",
+    "core": "種類、特定",
+    "level": "5",
+    "pos": "v."
+  },
+  {
+    "word": "specialty",
+    "meaning": "專長",
+    "root": "speci",
+    "core": "種類、特定",
+    "level": "5",
+    "pos": "n."
+  },
+  {
+    "word": "species",
+    "meaning": "物種",
+    "root": "speci",
+    "core": "種類、特定",
+    "level": "4",
+    "pos": "n."
+  },
+  {
+    "word": "specimen",
+    "meaning": "標本",
+    "root": "speci",
+    "core": "種類、特定",
+    "level": "5",
+    "pos": "n."
+  },
+  {
+    "word": "subject",
+    "meaning": "主題；使遭受",
+    "root": "ject",
+    "core": "投擲",
+    "level": "1",
+    "pos": "n."
+  },
+  {
+    "word": "object",
+    "meaning": "物體；反對",
+    "root": "ject",
+    "core": "投擲",
+    "level": "2",
+    "pos": "n./v."
+  },
+  {
+    "word": "project",
+    "meaning": "計畫；投射",
+    "root": "ject",
+    "core": "投擲",
+    "level": "2",
+    "pos": "n."
+  },
+  {
+    "word": "reject",
+    "meaning": "拒絕",
+    "root": "ject",
+    "core": "投擲",
+    "level": "2",
+    "pos": "v."
+  },
+  {
+    "word": "objection",
+    "meaning": "異議",
+    "root": "ject",
+    "core": "投擲",
+    "level": "4",
+    "pos": "n."
+  },
+  {
+    "word": "objective",
+    "meaning": "客觀的；目標",
+    "root": "ject",
+    "core": "投擲",
+    "level": "4",
+    "pos": "n./adj."
+  },
+  {
+    "word": "rejection",
+    "meaning": "拒絕",
+    "root": "ject",
+    "core": "投擲",
+    "level": "4",
+    "pos": "n."
+  },
+  {
+    "word": "inject",
+    "meaning": "注射",
+    "root": "ject",
+    "core": "投擲",
+    "level": "5",
+    "pos": "v."
+  },
+  {
+    "word": "injection",
+    "meaning": "注射",
+    "root": "ject",
+    "core": "投擲",
+    "level": "5",
+    "pos": "n."
+  },
+  {
+    "word": "projection",
+    "meaning": "投射；預測",
+    "root": "ject",
+    "core": "投擲",
+    "level": "5",
+    "pos": "n."
+  },
+  {
+    "word": "subjective",
+    "meaning": "主觀的",
+    "root": "ject",
+    "core": "投擲",
+    "level": "6",
+    "pos": "adj./n."
+  },
+  {
+    "word": "adjective",
+    "meaning": "形容詞",
+    "root": "ject",
+    "core": "投擲",
+    "level": "",
+    "pos": ""
+  },
+  {
+    "word": "eject",
+    "meaning": "逐出",
+    "root": "ject",
+    "core": "投擲",
+    "level": "",
+    "pos": ""
+  },
+  {
+    "word": "assist",
+    "meaning": "協助",
+    "root": "sist",
+    "core": "站立",
+    "level": "3",
+    "pos": "v."
+  },
+  {
+    "word": "assistance",
+    "meaning": "援助",
+    "root": "sist",
+    "core": "站立",
+    "level": "4",
+    "pos": "n."
+  },
+  {
+    "word": "assistant",
+    "meaning": "助理",
+    "root": "sist",
+    "core": "站立",
+    "level": "3",
+    "pos": "n."
+  },
+  {
+    "word": "consist",
+    "meaning": "組成",
+    "root": "sist",
+    "core": "站立",
+    "level": "4",
+    "pos": "v."
+  },
+  {
+    "word": "consistent",
+    "meaning": "一致的",
+    "root": "sist",
+    "core": "站立",
+    "level": "4",
+    "pos": "adj."
+  },
+  {
+    "word": "consistency",
+    "meaning": "一致性",
+    "root": "sist",
+    "core": "站立",
+    "level": "",
+    "pos": ""
+  },
+  {
+    "word": "insist",
+    "meaning": "堅持",
+    "root": "sist",
+    "core": "站立",
+    "level": "2",
+    "pos": "v."
+  },
+  {
+    "word": "insistence",
+    "meaning": "堅持",
+    "root": "sist",
+    "core": "站立",
+    "level": "6",
+    "pos": "n."
+  },
+  {
+    "word": "persist",
+    "meaning": "持續",
+    "root": "sist",
+    "core": "站立",
+    "level": "5",
+    "pos": "v."
+  },
+  {
+    "word": "persistence",
+    "meaning": "毅力",
+    "root": "sist",
+    "core": "站立",
+    "level": "6",
+    "pos": "n."
+  },
+  {
+    "word": "persistent",
+    "meaning": "持續的",
+    "root": "sist",
+    "core": "站立",
+    "level": "6",
+    "pos": "adj."
+  },
+  {
+    "word": "resist",
+    "meaning": "抵抗",
+    "root": "sist",
+    "core": "站立",
+    "level": "3",
+    "pos": "v."
+  },
+  {
+    "word": "resistance",
+    "meaning": "阻力",
+    "root": "sist",
+    "core": "站立",
+    "level": "4",
+    "pos": "n."
+  },
+  {
+    "word": "resistant",
+    "meaning": "有抵抗力的",
+    "root": "sist",
+    "core": "站立",
+    "level": "6",
+    "pos": "adj."
+  },
+  {
+    "word": "refer",
+    "meaning": "參考；提及",
+    "root": "fer",
+    "core": "攜帶、承受",
+    "level": "4",
+    "pos": "v."
+  },
+  {
+    "word": "reference",
+    "meaning": "參考",
+    "root": "fer",
+    "core": "攜帶、承受",
+    "level": "4",
+    "pos": "n."
+  },
+  {
+    "word": "referee",
+    "meaning": "裁判",
+    "root": "fer",
+    "core": "攜帶、承受",
+    "level": "6",
+    "pos": "n./v."
+  },
+  {
+    "word": "referendum",
+    "meaning": "公民投票",
+    "root": "fer",
+    "core": "攜帶、承受",
+    "level": "6",
+    "pos": "n."
+  },
+  {
+    "word": "prefer",
+    "meaning": "偏好",
+    "root": "fer",
+    "core": "攜帶、承受",
+    "level": "2",
+    "pos": "v."
+  },
+  {
+    "word": "preference",
+    "meaning": "偏好",
+    "root": "fer",
+    "core": "攜帶、承受",
+    "level": "5",
+    "pos": "n."
+  },
+  {
+    "word": "preferable",
+    "meaning": "較可取的",
+    "root": "fer",
+    "core": "攜帶、承受",
+    "level": "",
+    "pos": ""
+  },
+  {
+    "word": "transfer",
+    "meaning": "轉移",
+    "root": "fer",
+    "core": "攜帶、承受",
+    "level": "4",
+    "pos": "n./v."
+  },
+  {
+    "word": "differ",
+    "meaning": "不同",
+    "root": "fer",
+    "core": "攜帶、承受",
+    "level": "4",
+    "pos": "v."
+  },
+  {
+    "word": "different",
+    "meaning": "不同的",
+    "root": "fer",
+    "core": "攜帶、承受",
+    "level": "1",
+    "pos": "adj."
+  },
+  {
+    "word": "difference",
+    "meaning": "差異",
+    "root": "fer",
+    "core": "攜帶、承受",
+    "level": "2",
+    "pos": "n."
+  },
+  {
+    "word": "differentiate",
+    "meaning": "區分",
+    "root": "fer",
+    "core": "攜帶、承受",
+    "level": "6",
+    "pos": "v."
+  },
+  {
+    "word": "indifferent",
+    "meaning": "漠不關心的",
+    "root": "fer",
+    "core": "攜帶、承受",
+    "level": "5",
+    "pos": "adj."
+  },
+  {
+    "word": "indifference",
+    "meaning": "冷漠",
+    "root": "fer",
+    "core": "攜帶、承受",
+    "level": "6",
+    "pos": "n."
+  },
+  {
+    "word": "suffer",
+    "meaning": "受苦",
+    "root": "fer",
+    "core": "攜帶、承受",
+    "level": "3",
+    "pos": "v."
+  },
+  {
+    "word": "suffering",
+    "meaning": "苦難",
+    "root": "fer",
+    "core": "攜帶、承受",
+    "level": "",
+    "pos": ""
+  },
+  {
+    "word": "offer",
+    "meaning": "提供",
+    "root": "fer",
+    "core": "攜帶、承受",
+    "level": "2",
+    "pos": "v./n."
+  },
+  {
+    "word": "offering",
+    "meaning": "供品；提供物",
+    "root": "fer",
+    "core": "攜帶、承受",
+    "level": "5",
+    "pos": "n."
+  },
+  {
+    "word": "infer",
+    "meaning": "推論",
+    "root": "fer",
+    "core": "攜帶、承受",
+    "level": "6",
+    "pos": "v."
+  },
+  {
+    "word": "inference",
+    "meaning": "推論",
+    "root": "fer",
+    "core": "攜帶、承受",
+    "level": "",
+    "pos": ""
+  },
+  {
+    "word": "confer",
+    "meaning": "商議；授予",
+    "root": "fer",
+    "core": "攜帶、承受",
+    "level": "",
+    "pos": ""
+  },
+  {
+    "word": "conference",
+    "meaning": "會議",
+    "root": "fer",
+    "core": "攜帶、承受",
+    "level": "4",
+    "pos": "n."
+  },
+  {
+    "word": "defer",
+    "meaning": "延期",
+    "root": "fer",
+    "core": "攜帶、承受",
+    "level": "",
+    "pos": ""
+  },
+  {
+    "word": "deference",
+    "meaning": "敬重",
+    "root": "fer",
+    "core": "攜帶、承受",
+    "level": "",
+    "pos": ""
+  },
+  {
+    "word": "fertile",
+    "meaning": "肥沃的",
+    "root": "fer",
+    "core": "攜帶、承受",
+    "level": "4",
+    "pos": "adj."
+  },
+  {
+    "word": "fertility",
+    "meaning": "生育力；肥沃",
+    "root": "fer",
+    "core": "攜帶、承受",
+    "level": "6",
+    "pos": "n."
+  },
+  {
+    "word": "fertilizer",
+    "meaning": "肥料",
+    "root": "fer",
+    "core": "攜帶、承受",
+    "level": "6",
+    "pos": "n."
+  },
+  {
+    "word": "dictionary",
+    "meaning": "字典",
+    "root": "dic / dict",
+    "core": "說、宣告",
+    "level": "1",
+    "pos": "n."
+  },
+  {
+    "word": "indicate",
+    "meaning": "顯示",
+    "root": "dic / dict",
+    "core": "說、宣告",
+    "level": "2",
+    "pos": "v."
+  },
+  {
+    "word": "indication",
+    "meaning": "跡象",
+    "root": "dic / dict",
+    "core": "說、宣告",
+    "level": "4",
+    "pos": "n."
+  },
+  {
+    "word": "addict",
+    "meaning": "成癮者",
+    "root": "dic / dict",
+    "core": "說、宣告",
+    "level": "4",
+    "pos": "n./v."
+  },
+  {
+    "word": "addiction",
+    "meaning": "成癮",
+    "root": "dic / dict",
+    "core": "說、宣告",
+    "level": "6",
+    "pos": "n."
+  },
+  {
+    "word": "predict",
+    "meaning": "預測",
+    "root": "dic / dict",
+    "core": "說、宣告",
+    "level": "4",
+    "pos": "v."
+  },
+  {
+    "word": "prediction",
+    "meaning": "預測",
+    "root": "dic / dict",
+    "core": "說、宣告",
+    "level": "4",
+    "pos": "n."
+  },
+  {
+    "word": "dedicate",
+    "meaning": "奉獻",
+    "root": "dic / dict",
+    "core": "說、宣告",
+    "level": "5",
+    "pos": "v."
+  },
+  {
+    "word": "dedication",
+    "meaning": "奉獻",
+    "root": "dic / dict",
+    "core": "說、宣告",
+    "level": "6",
+    "pos": "n."
+  },
+  {
+    "word": "contradict",
+    "meaning": "反駁",
+    "root": "dic / dict",
+    "core": "說、宣告",
+    "level": "6",
+    "pos": "v."
+  },
+  {
+    "word": "contradiction",
+    "meaning": "矛盾",
+    "root": "dic / dict",
+    "core": "說、宣告",
+    "level": "5",
+    "pos": "n."
+  },
+  {
+    "word": "dictate",
+    "meaning": "口述；命令",
+    "root": "dic / dict",
+    "core": "說、宣告",
+    "level": "6",
+    "pos": "v."
+  },
+  {
+    "word": "dictation",
+    "meaning": "聽寫",
+    "root": "dic / dict",
+    "core": "說、宣告",
+    "level": "6",
+    "pos": "n."
+  },
+  {
+    "word": "dictator",
+    "meaning": "獨裁者",
+    "root": "dic / dict",
+    "core": "說、宣告",
+    "level": "6",
+    "pos": "n."
+  },
+  {
+    "word": "dictatorship",
+    "meaning": "獨裁統治",
+    "root": "dic / dict",
+    "core": "說、宣告",
+    "level": "6",
+    "pos": "n."
+  },
+  {
+    "word": "verdict",
+    "meaning": "裁決",
+    "root": "dic / dict",
+    "core": "說、宣告",
+    "level": "5",
+    "pos": "n."
+  },
+  {
+    "word": "jurisdiction",
+    "meaning": "管轄權",
+    "root": "dic / dict",
+    "core": "說、宣告",
+    "level": "",
+    "pos": ""
+  },
+  {
+    "word": "indict",
+    "meaning": "起訴",
+    "root": "dic / dict",
+    "core": "說、宣告",
+    "level": "",
+    "pos": ""
+  },
+  {
+    "word": "diction",
+    "meaning": "措辭",
+    "root": "dic / dict",
+    "core": "說、宣告",
+    "level": "",
+    "pos": ""
+  },
+  {
+    "word": "edict",
+    "meaning": "法令",
+    "root": "dic / dict",
+    "core": "說、宣告",
+    "level": "",
+    "pos": ""
+  },
+  {
+    "word": "benediction",
+    "meaning": "祝福",
+    "root": "dic / dict",
+    "core": "說、宣告",
+    "level": "",
+    "pos": ""
+  },
+  {
+    "word": "malediction",
+    "meaning": "詛咒",
+    "root": "dic / dict",
+    "core": "說、宣告",
+    "level": "",
+    "pos": ""
+  },
+  {
+    "word": "indictment",
+    "meaning": "起訴書",
+    "root": "dic / dict",
+    "core": "說、宣告",
+    "level": "",
+    "pos": ""
+  },
+  {
+    "word": "fragile",
+    "meaning": "易碎的",
+    "root": "frag / fract",
+    "core": "破裂",
+    "level": "4",
+    "pos": "adj."
+  },
+  {
+    "word": "fraction",
+    "meaning": "分數；一小部分",
+    "root": "frag / fract",
+    "core": "破裂",
+    "level": "5",
+    "pos": "n."
+  },
+  {
+    "word": "fragment",
+    "meaning": "碎片",
+    "root": "frag / fract",
+    "core": "破裂",
+    "level": "5",
+    "pos": "n./v."
+  },
+  {
+    "word": "fracture",
+    "meaning": "骨折",
+    "root": "frag / fract",
+    "core": "破裂",
+    "level": "6",
+    "pos": "n./v."
+  },
+  {
+    "word": "frail",
+    "meaning": "虛弱的",
+    "root": "frag / fract",
+    "core": "破裂",
+    "level": "",
+    "pos": ""
+  },
+  {
+    "word": "frailty",
+    "meaning": "虛弱",
+    "root": "frag / fract",
+    "core": "破裂",
+    "level": "",
+    "pos": ""
+  },
+  {
+    "word": "fragility",
+    "meaning": "脆弱性",
+    "root": "frag / fract",
+    "core": "破裂",
+    "level": "",
+    "pos": ""
+  },
+  {
+    "word": "fragmentation",
+    "meaning": "碎裂",
+    "root": "frag / fract",
+    "core": "破裂",
+    "level": "",
+    "pos": ""
+  },
+  {
+    "word": "fractional",
+    "meaning": "分數的",
+    "root": "frag / fract",
+    "core": "破裂",
+    "level": "",
+    "pos": ""
+  },
+  {
+    "word": "refract",
+    "meaning": "折射",
+    "root": "frag / fract",
+    "core": "破裂",
+    "level": "",
+    "pos": ""
+  },
+  {
+    "word": "refraction",
+    "meaning": "折射",
+    "root": "frag / fract",
+    "core": "破裂",
+    "level": "",
+    "pos": ""
+  },
+  {
+    "word": "diffraction",
+    "meaning": "繞射",
+    "root": "frag / fract",
+    "core": "破裂",
+    "level": "",
+    "pos": ""
+  },
+  {
+    "word": "infraction",
+    "meaning": "違規",
+    "root": "frag / fract",
+    "core": "破裂",
+    "level": "",
+    "pos": ""
+  },
+  {
+    "word": "complete",
+    "meaning": "完成；完整的",
+    "root": "ple / plen / plet",
+    "core": "填滿",
+    "level": "2",
+    "pos": "adj./v."
+  },
+  {
+    "word": "plenty",
+    "meaning": "大量",
+    "root": "ple / plen / plet",
+    "core": "填滿",
+    "level": "3",
+    "pos": "pron./n./adv."
+  },
+  {
+    "word": "plentiful",
+    "meaning": "豐富的",
+    "root": "ple / plen / plet",
+    "core": "填滿",
+    "level": "4",
+    "pos": "adj."
+  },
+  {
+    "word": "compliment",
+    "meaning": "稱讚",
+    "root": "ple / plen / plet",
+    "core": "填滿",
+    "level": "5",
+    "pos": "n./v."
+  },
+  {
+    "word": "implement",
+    "meaning": "實施",
+    "root": "ple / plen / plet",
+    "core": "填滿",
+    "level": "5",
+    "pos": "v./n."
+  },
+  {
+    "word": "supplement",
+    "meaning": "補充",
+    "root": "ple / plen / plet",
+    "core": "填滿",
+    "level": "6",
+    "pos": "n./v."
+  },
+  {
+    "word": "complement",
+    "meaning": "互補",
+    "root": "ple / plen / plet",
+    "core": "填滿",
+    "level": "6",
+    "pos": "v./n."
+  },
+  {
+    "word": "deplete",
+    "meaning": "耗盡",
+    "root": "ple / plen / plet",
+    "core": "填滿",
+    "level": "6",
+    "pos": "v."
+  },
+  {
+    "word": "replenish",
+    "meaning": "補足",
+    "root": "ple / plen / plet",
+    "core": "填滿",
+    "level": "",
+    "pos": ""
+  },
+  {
+    "word": "simple",
+    "meaning": "簡單的",
+    "root": "pli / plic / plex / ply",
+    "core": "摺疊",
+    "level": "1",
+    "pos": "adj."
+  },
+  {
+    "word": "simply",
+    "meaning": "簡單地",
+    "root": "pli / plic / plex / ply",
+    "core": "摺疊",
+    "level": "2",
+    "pos": "adv."
+  },
+  {
+    "word": "simplicity",
+    "meaning": "簡單",
+    "root": "pli / plic / plex / ply",
+    "core": "摺疊",
+    "level": "6",
+    "pos": "n."
+  },
+  {
+    "word": "apply",
+    "meaning": "申請；應用",
+    "root": "pli / plic / plex / ply",
+    "core": "摺疊",
+    "level": "2",
+    "pos": "v."
+  },
+  {
+    "word": "reply",
+    "meaning": "回覆",
+    "root": "pli / plic / plex / ply",
+    "core": "摺疊",
+    "level": "2",
+    "pos": "n./v."
+  },
+  {
+    "word": "complex",
+    "meaning": "複雜的",
+    "root": "pli / plic / plex / ply",
+    "core": "摺疊",
+    "level": "2",
+    "pos": "adj./n."
+  },
+  {
+    "word": "multiply",
+    "meaning": "乘；繁殖",
+    "root": "pli / plic / plex / ply",
+    "core": "摺疊",
+    "level": "3",
+    "pos": "v."
+  },
+  {
+    "word": "applicant",
+    "meaning": "申請者",
+    "root": "pli / plic / plex / ply",
+    "core": "摺疊",
+    "level": "4",
+    "pos": "n."
+  },
+  {
+    "word": "application",
+    "meaning": "申請",
+    "root": "pli / plic / plex / ply",
+    "core": "摺疊",
+    "level": "4",
+    "pos": "n."
+  },
+  {
+    "word": "complicate",
+    "meaning": "使複雜",
+    "root": "pli / plic / plex / ply",
+    "core": "摺疊",
+    "level": "4",
+    "pos": "v."
+  },
+  {
+    "word": "imply",
+    "meaning": "暗示",
+    "root": "pli / plic / plex / ply",
+    "core": "摺疊",
+    "level": "4",
+    "pos": "v."
+  },
+  {
+    "word": "multiple",
+    "meaning": "多重的",
+    "root": "pli / plic / plex / ply",
+    "core": "摺疊",
+    "level": "4",
+    "pos": "adj."
+  },
+  {
+    "word": "appliance",
+    "meaning": "家電",
+    "root": "pli / plic / plex / ply",
+    "core": "摺疊",
+    "level": "5",
+    "pos": "n."
+  },
+  {
+    "word": "complexity",
+    "meaning": "複雜性",
+    "root": "pli / plic / plex / ply",
+    "core": "摺疊",
+    "level": "5",
+    "pos": "n."
+  },
+  {
+    "word": "complication",
+    "meaning": "併發症",
+    "root": "pli / plic / plex / ply",
+    "core": "摺疊",
+    "level": "5",
+    "pos": "n."
+  },
+  {
+    "word": "implication",
+    "meaning": "含意",
+    "root": "pli / plic / plex / ply",
+    "core": "摺疊",
+    "level": "5",
+    "pos": "n."
+  },
+  {
+    "word": "explicit",
+    "meaning": "明確的",
+    "root": "pli / plic / plex / ply",
+    "core": "摺疊",
+    "level": "5",
+    "pos": "adj."
+  },
+  {
+    "word": "applicable",
+    "meaning": "適用的",
+    "root": "pli / plic / plex / ply",
+    "core": "摺疊",
+    "level": "6",
+    "pos": "adj."
+  },
+  {
+    "word": "implicit",
+    "meaning": "隱含的",
+    "root": "pli / plic / plex / ply",
+    "core": "摺疊",
+    "level": "6",
+    "pos": "adj."
+  },
+  {
+    "word": "duplicate",
+    "meaning": "複製",
+    "root": "pli / plic / plex / ply",
+    "core": "摺疊",
+    "level": "",
+    "pos": ""
+  },
+  {
+    "word": "simplify",
+    "meaning": "簡化",
+    "root": "pli / plic / plex / ply",
+    "core": "摺疊",
+    "level": "6",
+    "pos": "v."
+  },
+  {
+    "word": "interfere",
+    "meaning": "干涉",
+    "root": "易混淆／不同字源",
+    "core": "辨析",
+    "level": "4",
+    "pos": "v."
+  },
+  {
+    "word": "interference",
+    "meaning": "干擾",
+    "root": "易混淆／不同字源",
+    "core": "辨析",
+    "level": "5",
+    "pos": "n."
+  },
+  {
+    "word": "fragrance",
+    "meaning": "香氣",
+    "root": "易混淆／不同字源",
+    "core": "辨析",
+    "level": "6",
+    "pos": "n."
+  },
+  {
+    "word": "fragrant",
+    "meaning": "芳香的",
+    "root": "易混淆／不同字源",
+    "core": "辨析",
+    "level": "6",
+    "pos": "adj."
+  },
+  {
+    "word": "fraud",
+    "meaning": "詐欺",
+    "root": "易混淆／不同字源",
+    "core": "辨析",
+    "level": "5",
+    "pos": "n."
+  },
+  {
+    "word": "frank",
+    "meaning": "坦率的",
+    "root": "易混淆／不同字源",
+    "core": "辨析",
+    "level": "3",
+    "pos": "adj."
+  },
+  {
+    "word": "frantic",
+    "meaning": "慌亂的",
+    "root": "易混淆／不同字源",
+    "core": "辨析",
+    "level": "6",
+    "pos": "adj."
+  },
+  {
+    "word": "frame",
+    "meaning": "框架",
+    "root": "易混淆／不同字源",
+    "core": "辨析",
+    "level": "4",
+    "pos": "n./v."
+  },
+  {
+    "word": "comply",
+    "meaning": "遵守",
+    "root": "易混淆／不同字源",
+    "core": "辨析",
+    "level": "5",
+    "pos": "v."
+  },
+  {
+    "word": "compliance",
+    "meaning": "遵守",
+    "root": "易混淆／不同字源",
+    "core": "辨析",
+    "level": "5",
+    "pos": "n."
+  }
+];let data=seed,progress={},mode='字根圖書館',idx=0,flip=false,quiz=null,score=0,total=0,missed=false;try{data=JSON.parse(localStorage.rootlabData||'null')||seed;progress=JSON.parse(localStorage.rootlabProgress||'{}')}catch{}const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function save(){try{localStorage.rootlabData=JSON.stringify(data);localStorage.rootlabProgress=JSON.stringify(progress)}catch{}}function filters(){let old=$('root').value;$('root').innerHTML='<option value="">全部字根</option>'+[...new Set(data.map(d=>d.root))].map(r=>`<option>${esc(r)}</option>`).join('');$('root').value=old}function pool(){let q=$('search').value.toLowerCase(),r=$('root').value,l=$('level').value;return data.filter(d=>(!r||d.root===r)&&(!l||(l==='?'?!d.level:d.level===l))&&Object.values(d).join(' ').toLowerCase().includes(q)&&(!missed||progress[d.word]==='missed'))}function reset(){idx=0;flip=false;quiz=null;render()}function tab(m){mode=m;missed=false;reset()}function render(){let a=pool();$('stats').innerHTML=`<small>${data.length} 個單字　·　${new Set(data.map(d=>d.root)).size} 類　·　已熟悉 ${Object.values(progress).filter(x=>x==='known').length}</small>`;$('nav').innerHTML=['字根圖書館','單字資料庫','比較','單字卡','測驗','更新資料'].map(m=>`<button class="${m===mode?'active':''}" onclick="tab('${m}')">${m}</button>`).join('');let v=$('view');if(mode==='更新資料'){v.innerHTML=`<div class="panel"><h2>匯入／備份</h2><p>匯入新的 JSON 單字資料，依英文單字合併更新。熟悉程度保留在此瀏覽器。</p><input type="file" id="upload" accept=".json"><div class="actions"><button onclick="loadFile()">合併匯入</button><button onclick="exportData()">匯出單字資料</button></div><p id="msg"></p></div>`;return}if(mode==='比較'){v.innerHTML='<div class="panel"><h2>易混淆字組</h2>'+[['respectable','respectful','respective'],['objective','subjective','objection'],['insist','persist','resist'],['refer','infer','prefer','confer','defer'],['fragile','fragment','fragrant'],['complement','compliment','supplement'],['explicit','implicit'],['apply','comply','imply','reply']].map(g=>'<p>'+g.map(w=>{let d=data.find(x=>x.word===w);return `<b>${w}</b> ${esc(d?.meaning)}`}).join('　／　')+'</p>').join('')+'<p>insist on · persist in · resist + V-ing<br>apply for · comply with · reply to<br>prefer A to B · infer A from B</p></div>';return}if(!a.length){v.innerHTML='<div class="panel">沒有符合條件的單字。</div>';return}if(mode==='字根圖書館'){v.innerHTML='<div class="grid">'+[...new Set(a.map(d=>d.root))].map(r=>{let b=a.filter(d=>d.root===r);return `<div class="panel"><div class="word">${esc(r)}</div><p>${esc(b[0].core)} · ${b.length} 字</p><p>${b.slice(0,5).map(d=>esc(d.word)).join(' · ')}</p><button data-r="${esc(r)}" onclick="openRoot(this.dataset.r)">查看單字</button></div>`}).join('')+'</div>';return}if(mode==='單字資料庫'){v.innerHTML='<div class="grid">'+a.map(d=>`<div class="panel"><div class="tag">${esc(d.root)} · ${d.level?d.level+' 級':'未核實／延伸'} ${esc(d.pos)}</div><div class="word">${esc(d.word)}</div><p>${esc(d.meaning)}</p></div>`).join('')+'</div>';return}if(mode==='單字卡'){let d=a[idx%a.length];v.innerHTML=`<button onclick="toggleMissed()">${missed?'顯示全部':'只看不熟悉'}</button><div class="panel flash" onclick="flip=!flip;render()"><small>${idx%a.length+1} / ${a.length} · 點擊翻卡</small><div class="word">${esc(flip?d.meaning:d.word)}</div><p>${flip?esc(d.root+' · '+d.core):'想想中文意思'}</p></div><div class="actions"><button onclick="rate('missed')">不熟悉</button><button onclick="rate('known')">已熟悉</button><button onclick="idx++;flip=false;render()">下一張</button></div>`;return}if(!quiz){let d=a[Math.floor(Math.random()*a.length)],others=[...new Set(data.filter(x=>x.meaning!==d.meaning).map(x=>x.meaning))].sort(()=>Math.random()-.5).slice(0,3);quiz={d,opts:[d.meaning,...others].sort(()=>Math.random()-.5),answer:null}}v.innerHTML=`<div class="panel"><small>答對 ${score} / ${total}</small><h2>${esc(quiz.d.word)} 的意思是？</h2>${quiz.opts.map((o,i)=>`<button class="option" onclick="answer(${i})" ${quiz.answer!==null?'disabled':''}>${esc(o)}</button>`).join('')}${quiz.answer!==null?`<p class="${quiz.opts[quiz.answer]===quiz.d.meaning?'good':'bad'}">正解：${esc(quiz.d.meaning)}</p><button onclick="quiz=null;render()">下一題</button>`:''}</div>`}function openRoot(r){$('root').value=r;tab('單字資料庫')}function toggleMissed(){missed=!missed;reset()}function rate(s){let a=pool();progress[a[idx%a.length].word]=s;save();idx++;flip=false;render()}function answer(i){if(quiz.answer!==null)return;quiz.answer=i;total++;let ok=quiz.opts[i]===quiz.d.meaning;if(ok)score++;progress[quiz.d.word]=ok?'known':'missed';save();render()}async function loadFile(){try{let f=$('upload').files[0],a=JSON.parse(await f.text());if(!Array.isArray(a)||!a.every(d=>d&&typeof d.word==='string'&&typeof d.meaning==='string'&&typeof d.root==='string'))throw Error('格式錯誤');let map=new Map(data.map(d=>[d.word,d]));a.forEach(d=>map.set(d.word,{word:d.word,meaning:d.meaning,root:d.root,core:String(d.core||''),level:/^[1-6]$/.test(d.level)?String(d.level):'',pos:String(d.pos||'')}));data=[...map.values()];save();filters();render();$('msg').textContent='匯入成功，共 '+data.length+' 字。'}catch(e){$('msg').textContent='匯入失敗：'+e.message}}function exportData(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='rootlab-data.json';a.click();URL.revokeObjectURL(a.href)}['search','root','level'].forEach(id=>$(id).addEventListener(id==='search'?'input':'change',reset));filters();render();</script></html>
